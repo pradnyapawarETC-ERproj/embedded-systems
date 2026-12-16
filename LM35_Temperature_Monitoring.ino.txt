@@ -1,0 +1,66 @@
+// TEMPERATURE BASED LED INDICATOR
+// Arduino UNO + TMP36
+
+const int RED_LED = 8;
+const int GREEN_LED = 12;
+const int BLUE_LED = 13;
+
+const int TEMP_SENSOR = A0;
+
+void setup() {
+
+  pinMode(RED_LED, OUTPUT);
+  pinMode(GREEN_LED, OUTPUT);
+  pinMode(BLUE_LED, OUTPUT);
+
+  Serial.begin(9600);
+
+  Serial.println("Temperature Monitoring System");
+  Serial.println("------------------------------");
+}
+
+void loop() {
+
+  // Read sensor
+  int sensorValue = analogRead(TEMP_SENSOR);
+
+  // Convert reading into voltage
+  float voltage = sensorValue * (5.0 / 1023.0);
+
+  // TMP36 temperature calculation
+  float temperature = (voltage - 0.5) * 100.0;
+
+  // Turn OFF all LEDs
+  digitalWrite(RED_LED, LOW);
+  digitalWrite(GREEN_LED, LOW);
+  digitalWrite(BLUE_LED, LOW);
+
+  // Display temperature
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" C");
+
+  // LED control
+  if (temperature < 25.0) {
+
+    digitalWrite(BLUE_LED, HIGH);
+    Serial.println("BLUE LED: LOW TEMPERATURE");
+
+  }
+  else if (temperature < 35.0) {
+
+    digitalWrite(GREEN_LED, HIGH);
+    Serial.println("GREEN LED: NORMAL TEMPERATURE");
+
+  }
+  else {
+
+    digitalWrite(RED_LED, HIGH);
+    Serial.println("RED LED: HIGH TEMPERATURE");
+
+  }
+
+  Serial.println("------------------------------");
+
+  delay(1000);
+}
